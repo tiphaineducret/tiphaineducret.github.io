@@ -200,6 +200,12 @@ img { display: block; max-width: 100%; }
 
 .semester-project__mockup { position: absolute; inset: 0; display: block; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .semester-project:hover .semester-project__mockup { transform: scale(1.025); }
+.semester-project__mockup--study {
+  display: grid; align-content: center; gap: .55rem; padding: 8%;
+  background: var(--paper); color: var(--ink);
+}
+.semester-project__mockup--study span { color: var(--blue); font: 600 .75rem/1.35 var(--mono); }
+.semester-project__mockup--study strong { font: 800 clamp(3rem, 6vw, 6rem)/.95 var(--display); text-transform: uppercase; }
 
 .semester-project__mockup--database { background: #e8edf4; color: var(--ink); }
 .mockup-window { position: absolute; inset: 0 0 auto; height: 12%; background: var(--ink); }

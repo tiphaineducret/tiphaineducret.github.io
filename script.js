@@ -65,14 +65,20 @@ if (lightbox && lightboxImage) {
 }
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    tabs.forEach((candidate) => {
-      const selected = candidate === tab;
-      candidate.setAttribute('aria-selected', String(selected));
-      document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
-    });
+const selectSemester = (tab) => {
+  tabs.forEach((candidate) => {
+    const selected = candidate === tab;
+    candidate.setAttribute('aria-selected', String(selected));
+    document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
   });
+};
+
+const requestedSemester = new URLSearchParams(location.search).get('semestre');
+const initialTab = tabs.find((tab) => tab.id === `tab-${requestedSemester}`);
+if (initialTab) selectSemester(initialTab);
+
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => selectSemester(tab));
 
   tab.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;

@@ -33,7 +33,7 @@ assert.doesNotMatch(
 );
 
 const projectCards = html.match(/<article class="semester-project">[\s\S]*?<\/article>/g) ?? [];
-assert.equal(projectCards.length, 13, 'les treize projets doivent avoir une carte visuelle');
+assert.equal(projectCards.length, 19, 'les dix-neuf projets doivent avoir une carte visuelle');
 for (const [index, card] of projectCards.entries()) {
   assert.match(
     card,
@@ -42,7 +42,7 @@ for (const [index, card] of projectCards.entries()) {
   );
 }
 
-const portfolioCard = projectCards.at(-1);
+const portfolioCard = projectCards.find((card) => card.includes('projets/S2/projet7/s2-projet7.html'));
 assert.doesNotMatch(
   portfolioCard,
   /portrait-original-cutout/,
@@ -53,6 +53,18 @@ assert.match(
   /portfolio-code/,
   'la carte Portfolio doit montrer les coulisses HTML/CSS plutôt que le rendu final',
 );
+
+const s3Panel = html.match(/id="panel-s3"[^>]*>([\s\S]*?)id="panel-s4"/)?.[1] ?? '';
+for (const slug of ['railpulse', 'solidarites', 'ibazizou', 'sportone', 'series-suede', 'forum-ess']) {
+  const projectPath = `projets/S3/${slug}/index.html`;
+  assert.ok(s3Panel.includes(`href="${projectPath}"`), `La fiche ${slug} doit être accessible dans le S3`);
+  const detail = readFileSync(join(root, projectPath), 'utf8');
+  assert.match(detail, /href="\.\.\/\.\.\/\.\.\/\?semestre=s3#tous-les-projets"/);
+  if (slug === 'series-suede') continue;
+  const previewPath = `assets/s3/${slug}.webp`;
+  assert.ok(s3Panel.includes(`src="${previewPath}"`), `La carte ${slug} doit montrer son rendu`);
+  assert.ok(existsSync(join(root, previewPath)), `L’aperçu ${slug} doit être publié`);
+}
 
 for (const previewPath of [
   'projets/S1/projet1/excel-interface.png',
