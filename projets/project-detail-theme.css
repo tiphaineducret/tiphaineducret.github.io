@@ -282,6 +282,8 @@ button:focus-visible {
     box-shadow: none !important;
 }
 
+.analysis-chart { display: block; width: min(100%, 1000px); height: auto; }
+
 .cta-button,
 .disabled-button {
     display: inline-flex !important;

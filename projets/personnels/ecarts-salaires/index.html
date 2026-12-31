@@ -22,15 +22,60 @@
       <p>Cette étude part d’une question : que mesurent les écarts de 21,8 %, 14,0 % et 3,6 % ? À partir du Focus n° 377 de l’Insee et de la Base Tous salariés 2024, j’ai distingué le revenu salarial, le salaire en équivalent temps plein et le salaire à emploi comparable.</p>
     </section>
     <section class="section">
-      <h2>Démarche</h2>
-      <p>J’ai préparé et contrôlé les données avec R et Python, puis analysé l’évolution depuis 1995 et les écarts selon l’âge, la catégorie socioprofessionnelle et le département.</p>
+      <h2>Sources et contrôles</h2>
+      <p>J’ai croisé le Focus n° 377 de l’Insee et la Base Tous salariés 2024. L’analyse porte sur le secteur privé. Pour comparer les deux sources à périmètre égal, j’ai retenu la France hors Mayotte et l’année 2024 dans la base détaillée.</p>
+      <p>Les 26 contrôles automatiques vérifient notamment le raccord des séries en 2012, le recalcul des écarts et la concordance des résultats par âge et catégorie entre les deux sources. J’ai reproduit le chargement et les contrôles avec R et réalisé les analyses et graphiques avec Python.</p>
     </section>
     <section class="section">
-      <h2>Résultat</h2>
-      <p>J’ai présenté les résultats dans six graphiques, un carrousel de sept visuels et une fiche méthodologique. Le graphique ci-dessous résume ce que mesure chacun des trois indicateurs.</p>
-      <a href="../../../assets/personnels/ecarts-salaires.webp" aria-label="Agrandir l’aperçu">
-        <img class="preview-img" src="../../../assets/personnels/ecarts-salaires.webp" alt="Graphique comparant trois mesures des écarts entre femmes et hommes en France en 2024" width="1000" height="740" style="display:block;height:auto">
+      <h2>Trois mesures</h2>
+      <ul>
+        <li><strong>21,8 % de revenu salarial annuel.</strong> Le revenu cumule les salaires nets perçus dans l’année et tient compte du volume de travail.</li>
+        <li><strong>14,0 % de salaire en équivalent temps plein.</strong> La comparaison ramène les salaires à un temps plein sur l’année.</li>
+        <li><strong>3,6 % à emploi comparable.</strong> L’Insee estime cet écart sur une partie des établissements en comparant des postes proches.</li>
+      </ul>
+      <a href="../../../assets/personnels/ecarts-salaires.webp" aria-label="Agrandir le graphique des trois mesures">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/ecarts-salaires.webp" alt="Écarts de 21,8 %, 14,0 % et 3,6 % selon la mesure retenue" width="1000" height="740" loading="lazy">
       </a>
+    </section>
+    <section class="section">
+      <h2>Salaire et temps de travail</h2>
+      <p>Pour 100 € de revenu salarial perçus en moyenne par un homme, une femme en perçoit 78,20 €. En décomposant l’écart de revenu à partir du salaire en équivalent temps plein et du volume de travail, j’attribue environ 61 % de l’écart au premier facteur et 39 % au second. Cette décomposition est descriptive et ne tient pas compte de la covariance entre les deux facteurs.</p>
+      <a href="../../../assets/personnels/insee/graphique_3_pour_100_euros.webp" aria-label="Agrandir le graphique">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/insee/graphique_3_pour_100_euros.webp" alt="Décomposition de l’écart sur 100 euros de revenu salarial" width="1000" height="620" loading="lazy">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Évolution depuis 1995</h2>
+      <p>L’écart de revenu salarial passe de 33,7 % à 21,8 % entre 1995 et 2024, soit une baisse de 11,9 points. La régression linéaire par période estime un recul de l’écart de salaire en équivalent temps plein de 0,12 point par an avant 2009, puis de 0,46 point par an. Les pentes sont à lire avec prudence, notamment à cause du raccord des séries en 2012.</p>
+      <a href="../../../assets/personnels/insee/graphique_2_evolution_1995_2024.webp" aria-label="Agrandir le graphique">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/insee/graphique_2_evolution_1995_2024.webp" alt="Évolution des écarts de revenu, de salaire et de volume de travail entre 1995 et 2024" width="1000" height="760" loading="lazy">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Âge et catégories</h2>
+      <p>En 2024, l’écart de salaire en équivalent temps plein va de 3,2 % chez les moins de 25 ans à 24,1 % à partir de 60 ans. Cette comparaison porte sur des groupes d’âge observés la même année et ne suit pas les mêmes personnes au fil de leur carrière.</p>
+      <a href="../../../assets/personnels/insee/graphique_5_par_age.webp" aria-label="Agrandir le graphique">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/insee/graphique_5_par_age.webp" alt="Écart de salaire en équivalent temps plein par tranche d’âge" width="1000" height="760" loading="lazy">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Professions</h2>
+      <p>L’écart de revenu annuel estimé atteint 29,4 % chez les ouvriers et 3,2 % chez les employés. Ces écarts de revenu sont reconstitués à partir du salaire et du volume de travail par catégorie. Les données publiées et les estimations sont distinguées dans le graphique.</p>
+      <a href="../../../assets/personnels/insee/graphique_4_par_csp.webp" aria-label="Agrandir le graphique">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/insee/graphique_4_par_csp.webp" alt="Écarts par catégorie socioprofessionnelle, dont le revenu annuel estimé" width="1000" height="760" loading="lazy">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Départements</h2>
+      <p>Dans les données départementales analysées, l’écart de salaire va de 5,1 % à 20,2 %, avec une médiane de 12,0 %. Sa corrélation avec le salaire moyen des hommes est de 0,50. Cette association ne permet pas de conclure à un effet causal. Les petits effectifs de certains départements invitent à la prudence.</p>
+      <a href="../../../assets/personnels/insee/graphique_6_departements.webp" aria-label="Agrandir le graphique">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/insee/graphique_6_departements.webp" alt="Départements où l’écart de salaire est le plus faible ou le plus élevé" width="1000" height="760" loading="lazy">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Limites et restitution</h2>
+      <p>L’estimation à emploi comparable ne tient pas compte de l’expérience, de l’ancienneté ou du diplôme et ne mesure pas directement la discrimination. Les écarts portent sur des moyennes, sensibles aux plus hauts salaires.</p>
+      <p>Les six graphiques ont servi à construire un carrousel de sept visuels qui présente la méthode, les résultats et leurs limites.</p>
       <a class="cta-button" href="https://www.insee.fr/fr/statistiques/8743657">Consulter l’étude source de l’Insee</a>
     </section>
   </main>

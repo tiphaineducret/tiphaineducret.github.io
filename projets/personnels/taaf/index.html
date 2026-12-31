@@ -22,14 +22,36 @@
       <p>J’ai réalisé cet exercice technique pour une candidature à la Direction des pêches et des questions maritimes (DPQM) des TAAF. L’application utilise des données fictives pour rapprocher les quantités pêchées des quotas alloués.</p>
     </section>
     <section class="section">
-      <h2>Démarche</h2>
-      <p>J’ai nettoyé et relié quatre fichiers sur les sorties, les navires, les armements et les quotas. J’ai agrégé les captures par armement, espèce et campagne, calculé les quotas restants et signalé les dépassements et les quotas manquants.</p>
+      <h2>Préparation des données</h2>
+      <p>J’ai relié quatre fichiers CSV. Chaque sortie est associée à un navire, chaque navire à un armement et les quotas sont définis par armement, espèce et campagne. J’ai conservé les champs d’origine et créé des champs normalisés pour les jointures.</p>
+      <p>J’ai harmonisé les noms de navires, les zones, les dates et les formats de campagne. Les quantités manquantes ou négatives restent consultables dans l’historique et sont exclues des calculs de consommation, tout comme les sorties sans armement identifié.</p>
+    </section>
+    <section class="section">
+      <h2>Calcul des quotas</h2>
+      <p>J’ai agrégé les captures valides par armement, espèce et campagne, puis rapproché chaque total du quota alloué.</p>
+      <ul>
+        <li><strong>Quota restant</strong> = quota alloué – quantité pêchée.</li>
+        <li><strong>Taux de consommation</strong> = quantité pêchée ÷ quota alloué × 100.</li>
+        <li><strong>Statut</strong> = respecté jusqu’à 100 %, dépassé au-delà, ou non renseigné en l’absence de quota associé.</li>
+      </ul>
     </section>
     <section class="section">
       <h2>Résultat</h2>
-      <p>Le tableau de bord Streamlit permet de filtrer les sorties, de suivre la consommation des quotas et de revenir aux lignes de l’historique qui expliquent les résultats.</p>
-      <a href="../../../assets/personnels/taaf.webp" aria-label="Agrandir l’aperçu">
-        <img class="preview-img" src="../../../assets/personnels/taaf.webp" alt="Tableau de bord Streamlit de suivi des quotas de pêche sur des données fictives" width="1200" height="675" style="display:block;height:auto">
+      <p>Sur les données fictives de l’exercice, le tableau de bord identifie 60 combinaisons armement, espèce et campagne. Parmi elles, 36 respectent leur quota, 5 le dépassent et 19 n’ont pas de quota renseigné. Les captures associées à un quota représentent environ 31 068 kg pour 79 097 kg alloués, soit 39,3 % de consommation totale.</p>
+      <a href="../../../assets/personnels/taaf-apercu.webp" aria-label="Agrandir les graphiques de consommation des quotas">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/taaf-apercu.webp" alt="Répartition des statuts et classement des quotas les plus consommés sur données fictives" width="1200" height="750">
+      </a>
+    </section>
+    <section class="section">
+      <h2>Qualité et limites</h2>
+      <p>Le contrôle des fichiers recense 42 quantités manquantes, 12 quantités négatives, 51 zones non renseignées et 91 sorties sans armement associé. Ces catégories peuvent se recouper.</p>
+      <p>Les dates exactes des campagnes n’étaient pas précisées dans le sujet. J’ai documenté l’hypothèse qui rattache les sorties de 2024 à la campagne 2024–2025. Les captures sans quota associé restent visibles et sont exclues des indicateurs de comparaison.</p>
+    </section>
+    <section class="section">
+      <h2>Tableau de bord</h2>
+      <p>L’application Streamlit relie trois vues. Le suivi des quotas montre les indicateurs, le classement et les alertes. L’historique permet de retrouver les sorties filtrées qui expliquent un résultat. La vue qualité affiche les anomalies du jeu de données.</p>
+      <a href="../../../assets/personnels/taaf.webp" aria-label="Agrandir la capture des indicateurs et alertes">
+        <img class="preview-img analysis-chart" src="../../../assets/personnels/taaf.webp" alt="Indicateurs, filtres et alertes dans le tableau de bord Streamlit" width="1200" height="675" loading="lazy">
       </a>
       <a class="cta-button" href="https://github.com/tiphaineducret/projet-peche-dpqm">Voir le code et la démarche</a>
     </section>
