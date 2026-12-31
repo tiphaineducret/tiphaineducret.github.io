@@ -69,7 +69,7 @@ for (const slug of ['railpulse', 'solidarites', 'ibazizou', 'sportone', 'series-
 const personalSection = html.match(/<section[^>]*id="projets-personnels"[\s\S]*?<\/section>/)?.[0] ?? '';
 for (const slug of ['taaf', 'ecarts-salaires']) {
   const projectPath = `projets/personnels/${slug}/index.html`;
-  const previewPath = `assets/personnels/${slug}.webp`;
+  const previewPath = `assets/personnels/${slug}-apercu.webp`;
   assert.ok(personalSection.includes(`href="${projectPath}"`), `La fiche ${slug} doit figurer dans les projets personnels`);
   assert.ok(personalSection.includes(`src="${previewPath}"`) && existsSync(join(root, previewPath)), `L’aperçu ${slug} doit être disponible`);
   assert.match(readFileSync(join(root, projectPath), 'utf8'), /href="\.\.\/\.\.\/\.\.\/#projets-personnels"/);
