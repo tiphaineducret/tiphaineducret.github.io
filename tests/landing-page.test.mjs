@@ -61,7 +61,7 @@ for (const slug of ['railpulse', 'solidarites', 'ibazizou', 'sportone', 'series-
   const detail = readFileSync(join(root, projectPath), 'utf8');
   assert.match(detail, /href="\.\.\/\.\.\/\.\.\/\?semestre=s3#tous-les-projets"/);
   if (slug === 'series-suede') continue;
-  const previewPath = `assets/s3/${slug}.webp`;
+  const previewPath = `assets/s3/${slug}-apercu.webp`;
   assert.ok(s3Panel.includes(`src="${previewPath}"`), `La carte ${slug} doit montrer son rendu`);
   assert.ok(existsSync(join(root, previewPath)), `L’aperçu ${slug} doit être publié`);
 }
