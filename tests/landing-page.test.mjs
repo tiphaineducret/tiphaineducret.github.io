@@ -33,7 +33,7 @@ assert.doesNotMatch(
 );
 
 const projectCards = html.match(/<article class="semester-project">[\s\S]*?<\/article>/g) ?? [];
-assert.equal(projectCards.length, 19, 'les dix-neuf projets doivent avoir une carte visuelle');
+assert.equal(projectCards.length, 21, 'les projets de semestre et les projets personnels doivent avoir une carte visuelle');
 for (const [index, card] of projectCards.entries()) {
   assert.match(
     card,
@@ -64,6 +64,15 @@ for (const slug of ['railpulse', 'solidarites', 'ibazizou', 'sportone', 'series-
   const previewPath = `assets/s3/${slug}.webp`;
   assert.ok(s3Panel.includes(`src="${previewPath}"`), `La carte ${slug} doit montrer son rendu`);
   assert.ok(existsSync(join(root, previewPath)), `L’aperçu ${slug} doit être publié`);
+}
+
+const personalSection = html.match(/<section[^>]*id="projets-personnels"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const slug of ['taaf', 'ecarts-salaires']) {
+  const projectPath = `projets/personnels/${slug}/index.html`;
+  const previewPath = `assets/personnels/${slug}.webp`;
+  assert.ok(personalSection.includes(`href="${projectPath}"`), `La fiche ${slug} doit figurer dans les projets personnels`);
+  assert.ok(personalSection.includes(`src="${previewPath}"`) && existsSync(join(root, previewPath)), `L’aperçu ${slug} doit être disponible`);
+  assert.match(readFileSync(join(root, projectPath), 'utf8'), /href="\.\.\/\.\.\/\.\.\/#projets-personnels"/);
 }
 
 for (const previewPath of [

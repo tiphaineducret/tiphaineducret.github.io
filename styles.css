@@ -187,6 +187,7 @@ img { display: block; max-width: 100%; }
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.2vw, 2.6rem);
 }
 .semester-project { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+.personal-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
 .semester-project__visual {
   position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
   border: 1px solid var(--line); background: #e9e6de;
@@ -449,6 +450,7 @@ footer { padding: 2rem 4vw; display: flex; justify-content: space-between; font:
   .semester-tabs button { font-size: 1.6rem; }
   .semester-panel { grid-template-columns: auto 1fr; }
   .semester-panel--projects { grid-template-columns: 1fr; padding-top: 1.8rem; gap: 2.6rem; }
+  .personal-project-grid { padding-top: 0; }
   .intro-profile { padding: 4rem 22px; }
   .profile-facts div { grid-template-columns: 1fr; gap: .3rem; }
   .project-facts { max-width: none; }
